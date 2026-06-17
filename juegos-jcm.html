@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Convivencia y Mega Red de Juegos JCM - 5° Sec</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Urbanist:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --neon-green: #deff9a;
+            --dark-bg: #0b0f0c;
+            --card-bg: rgba(15, 20, 16, 0.95);
+            --border-glow: rgba(222, 255, 154, 0.25);
+            --danger-color: #ff7676;
+            --gold-color: #ffd700;
+            --blue-coin: #4da6ff;
+            --purple-pong: #bd93f9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Urbanist', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        body::before {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(222, 255, 154, 0.04) 0%, transparent 70%);
+            z-index: 1; pointer-events: none;
+        }
+
+        .main-container { position: relative; z-index: 10; width: 100%; max-width: 850px; }
+
+        .card {
+            background: var(--card-bg); border: 2px solid var(--border-glow); border-radius: 24px;
+            padding: 45px 35px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(222, 255, 154, 0.03);
+            text-align: center; backdrop-filter: blur(10px); transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .hidden { display: none !important; }
+
+        .logo-area i { font-size: 70px; color: var(--neon-green); margin-bottom: 15px; filter: drop-shadow(0 0 15px rgba(222, 255, 154, 0.3)); }
+        h1.title-main { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 42px; letter-spacing: 3px; line-height: 1.1; color: #ffffff; margin-bottom: 5px; }
+        .institution-name { font-size: 18px; color: var(--neon-green); letter-spacing: 2px; font-weight: 600; text-transform: uppercase; margin-bottom: 40px; }
+        h2.section-title { font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 10px; color: #ffffff; }
+        p.section-instruction { color: #a5b5a7; font-size: 16px; margin-bottom: 30px; }
+
+        .role-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-role {
+            background: rgba(255, 255, 255, 0.02); border: 2px solid rgba(222, 255, 154, 0.2); border-radius: 16px;
+            padding: 30px 40px; min-width: 220px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-role i { font-size: 38px; color: var(--neon-green); }
+        .btn-role span { color: #ffffff; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-role:hover { background: rgba(222, 255, 154, 0.08); border-color: var(--neon-green); box-shadow: 0 0 25px rgba(222, 255, 154, 0.25); transform: translateY(-5px); }
+
+        .selection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .grid-item { background: rgba(255, 255, 255, 0.03); border: 1.5px solid rgba(222, 255, 154, 0.15); border-radius: 12px; padding: 18px 10px; font-size: 18px; font-weight: 700; color: #ffffff; cursor: pointer; transition: 0.2s ease; display: flex; align-items: center; justify-content: center; }
+        .grid-item:hover { background: rgba(222, 255, 154, 0.1); border-color: var(--neon-green); color: var(--neon-green); }
+
+        .form-container { max-width: 500px; margin: 0 auto; text-align: left; }
+        .form-group { margin-bottom: 22px; }
+        .form-group label { display: block; color: #ffffff; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+        .form-group select, .form-group input { width: 100%; padding: 14px 16px; background: #121613; border: 1.5px solid rgba(222, 255, 154, 0.2); border-radius: 10px; color: #ffffff; font-size: 16px; font-family: 'Urbanist', sans-serif; outline: none; transition: 0.3s; }
+        .form-group select:focus, .form-group input:focus { border-color: var(--neon-green); box-shadow: 0 0 12px rgba(222, 255, 154, 0.15); }
+
+        .table-container { width: 100%; overflow-x: auto; margin: 25px 0; border-radius: 14px; border: 1px solid rgba(222, 255, 154, 0.2); background: rgba(0, 0, 0, 0.2); }
+        .qualification-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+        .qualification-table th { background: rgba(222, 255, 154, 0.1); color: var(--neon-green); padding: 14px 16px; font-family: 'Poppins', sans-serif; font-weight: 700; border-bottom: 2px solid rgba(222, 255, 154, 0.2); }
+        .qualification-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #e2ede4; vertical-align: middle; }
+        
+        .score-badge { background: rgba(222, 255, 154, 0.15); color: var(--neon-green); padding: 5px 14px; border-radius: 6px; font-weight: 700; font-size: 16px; display: inline-block; }
+        .score-badge.total { background: rgba(255, 215, 0, 0.15); color: var(--gold-color); }
+        .coin-status { background: rgba(77, 166, 255, 0.15); color: var(--blue-coin); padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 15px; border: 1px solid rgba(77,166,255,0.3); }
+
+        .action-button { width: 100%; background: var(--neon-green); color: #0c0f0c; border: none; padding: 16px; font-size: 16px; font-weight: 700; font-family: 'Poppins', sans-serif; border-radius: 10px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; margin-top: 10px; }
+        .action-button:hover { background: #cbfa70; box-shadow: 0 0 25px rgba(222, 255, 154, 0.35); }
+
+        .btn-leaderboard, .btn-arcade-nav { background: rgba(222, 255, 154, 0.08); border: 1.5px solid var(--neon-green); color: var(--neon-green); padding: 12px 24px; font-size: 14px; font-weight: 700; font-family: 'Poppins', sans-serif; border-radius: 10px; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; margin-top: 20px; }
+        .btn-leaderboard:hover { background: var(--neon-green); color: #0c0f0c; box-shadow: 0 0 20px rgba(222, 255, 154, 0.3); }
+        .btn-arcade-nav { border-color: var(--blue-coin); color: var(--blue-coin); background: rgba(77, 166, 255, 0.1); }
+        .btn-arcade-nav:hover { background: var(--blue-coin); color: #000; box-shadow: 0 0 20px rgba(77, 166, 255, 0.4); }
+
+        .btn-back-nav { margin-top: 20px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.15); color: #a5b5a7; padding: 12px 24px; font-size: 14px; font-weight: 600; border-radius: 10px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-back-nav:hover { border-color: #ffffff; color: #ffffff; background: rgba(255, 255, 255, 0.02); }
+
+        .flex-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .btn-minus { background: rgba(255, 118, 118, 0.15); color: var(--danger-color); border: 1px solid rgba(255, 118, 118, 0.3); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; transition: 0.2s; }
+
+        .arcade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 20px; }
+        .arcade-game-card { background: rgba(255, 255, 255, 0.02); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px 15px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .arcade-game-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,255,255,0.05); }
+        .arcade-game-card i { font-size: 40px; }
+        .arcade-game-card h4 { font-family: 'Poppins'; font-size: 16px; }
+
+        canvas { display: block; margin: 0 auto; max-width: 100%; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+
+        .lobby-box { background: rgba(255, 255, 255, 0.03); border: 1.5px dashed rgba(255,255,255,0.2); padding: 20px; border-radius: 16px; margin-bottom: 20px; }
+        .lobby-title { font-family: 'Poppins'; font-size: 16px; color: var(--blue-coin); margin-bottom: 12px; text-align: left; }
+        .lobby-list { display: flex; flex-direction: column; gap: 10px; max-height: 150px; overflow-y: auto; text-align: left; }
+        .lobby-item { background: rgba(255,255,255,0.05); padding: 10px 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+        
+        .board-wrapper { 
+            display: grid; 
+            grid-template-columns: repeat(8, 1fr); 
+            grid-template-rows: repeat(8, 1fr); 
+            width: 360px; 
+            height: 360px; 
+            margin: 15px auto; 
+            border: 4px solid #333; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5); 
+        }
+        .board-square { 
+            width: 100%; 
+            height: 100%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 32px; 
+            cursor: pointer; 
+            user-select: none; 
+            transition: background 0.15s; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .board-square.selected { background-color: rgba(255, 215, 0, 0.5) !important; }
+        .board-square.valid-move::after { content: ''; width: 12px; height: 12px; background: rgba(0, 255, 0, 0.5); border-radius: 50%; position: absolute; }
+        .game-status-text { font-family: 'Poppins'; font-size: 16px; color: #fff; margin-bottom: 10px; font-weight: bold; }
+
+        .arcade-gameover-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(8, 12, 9, 0.96); border-radius: 24px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 100; padding: 30px;
+            animation: fadeInGameOver 0.4s ease-out;
+            border: 2px dashed rgba(255, 118, 118, 0.3);
+        }
+        @keyframes fadeInGameOver { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .go-title { font-family: 'Poppins'; font-weight: 800; font-size: 42px; color: var(--danger-color); text-transform: uppercase; letter-spacing: 4px; text-shadow: 0 0 25px rgba(255, 118, 118, 0.6); margin-bottom: 5px; }
+        .go-subtitle { color: #a5b5a7; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 25px; }
+        .go-stats-box { background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%); border: 2px solid rgba(255,255,255,0.08); padding: 25px; border-radius: 20px; min-width: 320px; margin-bottom: 30px; text-align: left; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        .go-stats-box .go-stat-line { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; color: #c4d1c6; }
+        .go-stats-box .go-stat-line strong { font-size: 22px; color: #ffffff; font-family: 'Poppins'; }
+        .go-stats-box .go-stat-line .highlight-coins { color: var(--blue-coin); font-weight: 800; text-shadow: 0 0 10px rgba(77,166,255,0.3); }
+        .go-btn-retry { background: linear-gradient(90deg, #deff9a, #b0f222); color: #000; border: none; padding: 14px 20px; font-weight: 700; border-radius: 12px; cursor: pointer; margin-bottom: 12px; width: 100%; font-family: 'Poppins'; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .go-btn-retry:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(222, 255, 154, 0.4); }
+        .go-btn-exit { background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.15); padding: 14px 20px; font-weight: 600; border-radius: 12px; cursor: pointer; width: 100%; font-family: 'Poppins'; transition: 0.2s; }
+        .go-btn-exit:hover { background: rgba(255,255,255,0.1); }
+
+        .arcade-meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 20px 0; text-align: left; }
+        .meta-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); padding: 15px; border-radius: 14px; }
+        .meta-box h4 { font-family: 'Poppins'; font-size: 14px; color: var(--neon-green); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .meta-box p { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+        
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(65px, 1fr)); gap: 8px; margin-top: 10px; }
+        .shop-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 10px 5px; border-radius: 10px; text-align: center; cursor: pointer; transition: 0.2s; font-size: 13px; font-weight: bold; }
+        .shop-item:hover { border-color: var(--gold-color); }
+        .shop-item.active { border-color: var(--blue-coin); background: rgba(77, 166, 255, 0.1); }
+        .shop-item span { display: block; font-size: 11px; margin-top: 3px; color: #aaa; }
+
+        .trivia-box { width: 100%; max-width: 500px; margin: 0 auto; }
+        .trivia-timer { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-bottom: 20px; overflow: hidden; }
+        .trivia-timer-bar { height: 100%; width: 100%; background: var(--gold-color); transition: width 0.1s linear; }
+        .trivia-question { font-family: 'Poppins'; font-size: 20px; font-weight: bold; margin-bottom: 25px; line-height: 1.4; }
+        .trivia-options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .trivia-opt { background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; color: white; transition: 0.2s; width: 100%; display: flex; align-items: center; }
+        .trivia-opt:hover { background: rgba(255,255,255,0.08); border-color: white; }
+
+        .google-snake-wrapper { 
+            width: 400px; 
+            margin: 15px auto; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            background-color: #4a752c;
+        }
+        .google-snake-header { 
+            background: #4a752c; 
+            height: 52px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 0 20px; 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 22px; 
+            font-weight: bold; 
+            color: #ffffff;
+            user-select: none;
+        }
+
+        .global-chat-container {
+            margin-top: 35px; border-top: 1px dashed rgba(222, 255, 154, 0.2); padding-top: 25px; text-align: left;
+        }
+        .chat-box {
+            background: rgba(0, 0, 0, 0.3); border: 1.5px solid rgba(222, 255, 154, 0.15); border-radius: 14px; height: 180px; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+        }
+        .chat-msg {
+            font-size: 14px; background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--blue-coin); max-width: 90%; line-height: 1.3;
+        }
+        .chat-msg strong { color: var(--neon-green); font-size: 13px; }
+        .chat-msg .badge-sec { background: rgba(77, 166, 255, 0.2); color: var(--blue-coin); font-size: 11px; padding: 1px 5px; border-radius: 4px; margin-left: 5px; font-weight: bold; }
+        .chat-msg p { margin-top: 3px; color: #e2ede4; }
+        .chat-input-row { display: flex; gap: 10px; }
+        .chat-input-row input { flex: 1; padding: 12px; background: #121613; border: 1.5px solid rgba(222, 255, 154, 0.2); border-radius: 10px; color: #ffffff; outline: none; font-size: 14px; }
+        .chat-input-row input:focus { border-color: var(--blue-coin); }
+        .chat-btn-send { background: var(--blue-coin); color: #000; border: none; padding: 0 20px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.2s; font-family: 'Poppins'; font-size: 14px; }
+        .chat-btn-send:hover { background: #7cc0ff; }
+        
+        @keyframes flashGold {
+            0% { background-color: #0b0f0c; }
+            50% { background-color: rgba(255, 215, 0, 0.3); }
+            100% { background-color: #0b0f0c; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div id="screen-lock" class="card">
+            <div class="logo-area"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h1 class="title-main">BIENVENIDO</h1>
+            <p class="institution-name">I.E. José Carlos Mariátegui</p>
+            <div class="role-grid">
+                <div class="btn-role" onclick="navigateTo('screen-student-section')"><i class="fa-solid fa-user-graduate"></i><span>Estudiantes (5°)</span></div>
+                <div class="btn-role" onclick="navigateTo('screen-teacher-login')"><i class="fa-solid fa-chalkboard-user"></i><span>Profesores</span></div>
+            </div>
+        </div>
+
+        <div id="screen-student-section" class="card hidden">
+            <h2 class="section-title">Ruta del Estudiante: 5° Grado</h2>
+            <div class="selection-grid">
+                <script>
+                    const sec = ['A','B','C','D','E','F','G'];
+                    sec.forEach(s => document.write(`<div class="grid-item" onclick="selectSection('${s}')">Sección ${s}</div>`));
+                </script>
+            </div>
+            <button class="btn-back-nav" onclick="navigateTo('screen-lock')"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+        </div>
+
+        <div id="screen-student-input" class="card hidden">
+            <h2 class="section-title" id="student-input-title">Identificación</h2>
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="student-fullname">Nombres y Apellidos Completos:</label>
+                    <input type="text" id="student-fullname" placeholder="Ej. Juan Pérez Mendoza" autocomplete="off">
+                </div>
+                <button class="action-button" onclick="processStudentReport()">Generar Reporte</button>
+            </div>
+            <button class="btn-back-nav" onclick="navigateTo('screen-student-section')"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+        </div>
+
+        <div id="screen-student-result" class="card hidden">
+            <div class="coin-status" style="float: right;"><i class="fa-solid fa-coins"></i> <span class="global-coins-display">0</span> JCM Coins</div>
+            <div style="clear: both;"></div>
+            <h2 class="section-title">Reporte de Convivencia</h2>
+            <p class="section-instruction" id="student-summary-text"></p>
+
+            <div class="table-container">
+                <table class="qualification-table">
+                    <thead><tr><th>Criterio de Evaluación</th><th>Detalle institucional</th><th>Nota</th></tr></thead>
+                    <tbody id="student-marks-body"></tbody>
+                </table>
+            </div>
+
+            <div class="flex-buttons">
+                <button class="btn-arcade-nav" onclick="openArcadeMenu()"><i class="fa-solid fa-gamepad"></i> Módulo de Juegos</button>
+                <button class="btn-leaderboard" onclick="showSectionLeaderboard()"><i class="fa-solid fa-trophy"></i> Clasificación</button>
+                <button class="btn-back-nav" onclick="resetStudentFlow()"><i class="fa-solid fa-rotate-left"></i> Salir</button>
+            </div>
+
+            <div class="global-chat-container">
+                <h3 style="font-family:'Poppins'; font-size:16px; margin-bottom:10px; color:var(--blue-coin);"><i class="fa-solid fa-comments"></i> Chat Global - Comunidad 5° Sec</h3>
+                <div id="global-chat-box" class="chat-box"></div>
+                <div class="chat-input-row">
+                    <input type="text" id="global-chat-input" placeholder="Escribe un mensaje para todos los de quinto..." onkeydown="if(event.key==='Enter') sendGlobalChatMessage()">
+                    <button class="chat-btn-send" onclick="sendGlobalChatMessage()">Enviar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-arcade-menu" class="card hidden">
+            <div class="coin-status"><i class="fa-solid fa-coins"></i> <span class="global-coins-display">0</span> JCM Coins</div>
+            <h2 class="section-title">Mariátegui Servidor Arcade</h2>
+            
+            <div class="arcade-grid">
+                <div class="arcade-game-card" onclick="openGame('snake')" style="border-color:#5cb85c;">
+                    <i class="fa-solid fa-worm" style="color: #5cb85c;"></i>
+                    <h4>Snake Nokia</h4>
+                    <p style="font-size:11px; color:#aaa;">Paredes Libres</p>
+                </div>
+                <div class="arcade-game-card" onclick="openGame('flappy')" style="border-color:#fce205;">
+                    <i class="fa-solid fa-dove" style="color: #fce205;"></i>
+                    <h4>Flappy Bird</h4>
+                    <p style="font-size:11px; color:#aaa;">Fiel Original HD</p>
+                </div>
+                <div class="arcade-game-card" onclick="openGame('pong')" style="border-color:var(--purple-pong);">
+                    <i class="fa-solid fa-table-tennis-paddle-ball" style="color: var(--purple-pong);"></i>
+                    <h4>Ping Pong</h4>
+                    <p style="font-size:11px; color:#aaa;">Física Veloz</p>
+                </div>
+                <div class="arcade-game-card" onclick="openGame('trivia')" style="border-color:var(--gold-color);">
+                    <i class="fa-solid fa-circle-question" style="color: var(--gold-color);"></i>
+                    <h4>Trivia JCM</h4>
+                    <p style="font-size:11px; color:#aaa;">Adivinar Mente</p>
+                </div>
+                <div class="arcade-game-card" onclick="openGame('chess')" style="border-color:var(--blue-coin);">
+                    <i class="fa-solid fa-chess" style="color: var(--blue-coin);"></i>
+                    <h4>Ajedrez JCM</h4>
+                    <p style="font-size:11px; color:#aaa;">Reglas Oficiales</p>
+                </div>
+                <div class="arcade-game-card" onclick="openGame('checkers')" style="border-color:var(--danger-color);">
+                    <i class="fa-solid fa-circle-dot" style="color: var(--danger-color);"></i>
+                    <h4>Damas Especial</h4>
+                    <p style="font-size:11px; color:#aaa;">Táctica Escolar</p>
+                </div>
+            </div>
+
+            <div class="arcade-meta-row">
+                <div class="meta-box">
+                    <h4><i class="fa-solid fa-ranking-star"></i> Salón de Récords</h4>
+                    <p><span>Snake Máximo:</span> <strong id="rec-snake" style="color:white">0</strong></p>
+                    <p><span>Flappy Máximo:</span> <strong id="rec-flappy" style="color:white">0</strong></p>
+                    <p><span>Pong Máximo:</span> <strong id="rec-pong" style="color:white">0</strong></p>
+                    <p><span>Racha Trivia:</span> <strong id="rec-trivia" style="color:white">0</strong></p>
+                </div>
+                <div class="meta-box">
+                    <h4><i class="fa-solid fa-basket-shopping"></i> Tienda de Skins (Snake/Flappy)</h4>
+                    <div class="shop-grid">
+                        <div id="skin-classic" class="shop-item active" onclick="buySkin('classic', 0)">Azul<span>Activo</span></div>
+                        <div id="skin-rojo" class="shop-item" onclick="buySkin('rojo', 20)">Rojo<span>20 C</span></div>
+                        <div id="skin-verde" class="shop-item" onclick="buySkin('verde', 35)">Verde<span>35 C</span></div>
+                        <div id="skin-gold" class="shop-item" onclick="buySkin('gold', 60)">Oro<span>60 C</span></div>
+                        <div id="skin-rgb" class="shop-item" style="border: 1px dashed var(--gold-color);" onclick="buySkin('rgb', 500)">RGB<span>500 C</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-back-nav" onclick="navigateTo('screen-student-result')"><i class="fa-solid fa-arrow-left"></i> Volver a mi Perfil</button>
+        </div>
+
+        <div id="game-container-snake" class="card hidden">
+            <div id="go-overlay-snake" class="arcade-gameover-overlay hidden">
+                <h3 class="go-title">PARTIDA TERMINADA</h3>
+                <div class="go-subtitle">Snake Atraviesa Paredes</div>
+                <div class="go-stats-box">
+                    <div class="go-stat-line">Puntaje: <strong id="go-score-snake">0</strong></div>
+                    <div class="go-stat-line">Coins: <strong id="go-coins-snake" class="highlight-coins">+0</strong></div>
+                </div>
+                <div style="width: 100%; max-width: 320px;">
+                    <button class="go-btn-retry" onclick="startSnakeGame()"><i class="fa-solid fa-rotate-right"></i> Jugar de Nuevo</button>
+                    <button class="go-btn-exit" onclick="closeArcadeGame()"><i class="fa-solid fa-door-open"></i> Menú Principal</button>
+                </div>
+            </div>
+            <div class="google-snake-wrapper">
+                <div class="google-snake-header">
+                    <span><i class="fa-solid fa-apple-whole" style="color: #e93b2e; margin-right: 10px;"></i><span id="snake-score">0</span></span>
+                    <span style="display: flex; gap: 18px; font-size: 16px; opacity: 0.85; align-items: center;"><i class="fa-solid fa-expand"></i><i class="fa-solid fa-volume-high"></i><i class="fa-solid fa-xmark" style="cursor: pointer; font-size: 20px;" onclick="closeArcadeGame()"></i></span>
+                </div>
+                <canvas id="snakeCanvas" width="400" height="400"></canvas>
+            </div>
+            <button class="btn-back-nav" onclick="closeArcadeGame()">Volver</button>
+        </div>
+
+        <div id="game-container-flappy" class="card hidden">
+            <div id="go-overlay-flappy" class="arcade-gameover-overlay hidden">
+                <h3 class="go-title">GAME OVER</h3>
+                <div class="go-subtitle">Flappy Bird Original Arena</div>
+                <div class="go-stats-box">
+                    <div class="go-stat-line">Puntaje: <strong id="go-score-flappy">0</strong></div>
+                    <div class="go-stat-line">Coins Ganadas: <strong id="go-coins-flappy" class="highlight-coins">+0</strong></div>
+                </div>
+                <div style="width: 100%; max-width: 320px;">
+                    <button class="go-btn-retry" onclick="startFlappyGame()"><i class="fa-solid fa-rotate-right"></i> Reintentar</button>
+                    <button class="go-btn-exit" onclick="closeArcadeGame()"><i class="fa-solid fa-door-open"></i> Menú</button>
+                </div>
+            </div>
+            <h2 class="section-title" style="color: #fce205; margin-bottom: 10px;">Flappy Bird HD</h2>
+            <canvas id="flappyCanvas" width="360" height="500" style="background:#70c5ce; border-radius:12px; border:4px solid #fff;"></canvas>
+            <button class="btn-back-nav" onclick="closeArcadeGame()">Salir</button>
+        </div>
+
+        <div id="game-container-pong" class="card hidden">
+            <div id="go-overlay-pong" class="arcade-gameover-overlay hidden">
+                <h3 class="go-title">FIN DEL PELOTEO</h3>
+                <div class="go-subtitle">Ping Pong de Neón</div>
+                <div class="go-stats-box">
+                    <div class="go-stat-line">Rebotes logrados: <strong id="go-score-pong">0</strong></div>
+                    <div class="go-stat-line">Coins: <strong id="go-coins-pong" class="highlight-coins">+0</strong></div>
+                </div>
+                <div style="width: 100%; max-width: 320px;">
+                    <button class="go-btn-retry" onclick="startPongGame()"><i class="fa-solid fa-rotate-right"></i> Revancha</button>
+                    <button class="go-btn-exit" onclick="closeArcadeGame()"><i class="fa-solid fa-door-open"></i> Salir</button>
+                </div>
+            </div>
+            <h2 class="section-title" style="color: var(--purple-pong); margin-bottom:10px;">Cyber Ping Pong VS IA</h2>
+            <canvas id="pongCanvas" width="600" height="400" style="background:#050706; border-radius:12px; border:3px solid var(--purple-pong);"></canvas>
+            <button class="btn-back-nav" onclick="closeArcadeGame()">Salir</button>
+        </div>
+
+        <div id="game-container-trivia" class="card hidden">
+            <div id="go-overlay-trivia" class="arcade-gameover-overlay hidden">
+                <h3 class="go-title">TIEMPO FUERA</h3>
+                <div class="go-subtitle">Trivia Desafío Intelectual</div>
+                <div class="go-stats-box">
+                    <div class="go-stat-line">Racha de Aciertos: <strong id="go-score-trivia">0</strong></div>
+                    <div class="go-stat-line">Coins acumuladas: <strong id="go-coins-trivia" class="highlight-coins">+0</strong></div>
+                </div>
+                <div style="width: 100%; max-width: 320px;">
+                    <button class="go-btn-retry" onclick="startTriviaGame()"><i class="fa-solid fa-rotate-right"></i> Nueva Trivia</button>
+                    <button class="go-btn-exit" onclick="closeArcadeGame()"><i class="fa-solid fa-door-open"></i> Menú</button>
+                </div>
+            </div>
+            <h2 class="section-title" style="color: var(--gold-color); margin-bottom: 5px;">Adivina la Respuesta</h2>
+            <p style="margin-bottom: 15px;">Racha actual: <span id="trivia-streak" style="color:var(--gold-color); font-weight:bold; font-size:18px;">0</span></p>
+            <div class="trivia-box">
+                <div class="trivia-timer"><div id="trivia-bar" class="trivia-timer-bar"></div></div>
+                <div id="trivia-question-text" class="trivia-question">Cargando pregunta...</div>
+                <div class="trivia-options-grid" id="trivia-options-box"></div>
+            </div>
+            <button class="btn-back-nav" onclick="closeArcadeGame()" style="margin-top:30px;">Salir</button>
+        </div>
+
+        <!-- QUINTO JUEGO: AJEDREZ CON REGLAS TRADICIONALES SOLICITADAS -->
+        <div id="game-container-chess" class="card hidden">
+            <h2 class="section-title" style="color: var(--blue-coin);"><i class="fa-solid fa-chess"></i> Ajedrez JCM</h2>
+            
+            <div id="chess-menu">
+                <p class="section-instruction">Elige el modo de juego para iniciar la partida de estrategia:</p>
+                <button class="action-button" onclick="setupChessMode('ia')"><i class="fa-solid fa-robot"></i> Jugar contra Computadora</button>
+                <button class="action-button" style="background:var(--blue-coin);" onclick="setupChessMode('server')"><i class="fa-solid fa-server"></i> Buscar Servidor / Crear Sala</button>
+            </div>
+
+            <div id="chess-lobby" class="hidden">
+                <div class="lobby-box">
+                    <div class="lobby-title"><i class="fa-solid fa-circle-dot" style="color:#5cb85c;"></i> Salas abiertas de alumnos en Red:</div>
+                    <div class="lobby-list" id="chess-room-list"></div>
+                </div>
+                <button class="action-button" onclick="startChessGame('multi')">Crear Nueva Sala Privada</button>
+            </div>
+
+            <div id="chess-board-area" class="hidden">
+                <div class="game-status-text" id="chess-status">Turno: Blancas (Tú)</div>
+                <div class="board-wrapper" id="chessBoard"></div>
+            </div>
+            <button class="btn-back-nav" onclick="closeArcadeGame()">Volver al Menú</button>
+        </div>
+
+        <!-- SEXTO JUEGO: DAMAS -->
+        <div id="game-container-checkers" class="card hidden">
+            <h2 class="section-title" style="color: var(--danger-color);"><i class="fa-solid fa-circle-dot"></i> Damas Especiales</h2>
+            
+            <div id="checkers-menu">
+                <p class="section-instruction">Elige cómo deseas disputar el tablero de damas:</p>
+                <button class="action-button" style="background:var(--danger-color);" onclick="setupCheckersMode('ia')"><i class="fa-solid fa-robot"></i> Jugar contra Computadora</button>
+                <button class="action-button" style="background:#ff9f43;" onclick="setupCheckersMode('server')"><i class="fa-solid fa-server"></i> Buscar Servidor / Crear Sala</button>
+            </div>
+
+            <div id="checkers-lobby" class="hidden">
+                <div class="lobby-box">
+                    <div class="lobby-title"><i class="fa-solid fa-circle-dot" style="color:#5cb85c;"></i> Jugadores buscando emparejamiento de 5to:</div>
+                    <div class="lobby-list" id="checkers-room-list"></div>
+                </div>
+                <button class="action-button" style="background:var(--danger-color);" onclick="startCheckersGame('multi')">Crear Sala de Reto</button>
+            </div>
+
+            <div id="checkers-board-area" class="hidden">
+                <div class="game-status-text" id="checkers-status">Turno: Rojas</div>
+                <div class="board-wrapper" id="checkersBoard"></div>
+            </div>
+            <button class="btn-back-nav" onclick="closeArcadeGame()">Volver al Menú</button>
+        </div>
+
+        <div id="screen-leaderboard" class="card hidden">
+            <h2 class="section-title" id="leaderboard-title">Clasificación</h2>
+            <div class="table-container"><table class="qualification-table"><thead><tr><th style="text-align: center;">Puesto</th><th>Estudiante</th><th style="text-align: center;">Puntaje (Máx 80)</th></tr></thead><tbody id="leaderboard-body"></tbody></table></div>
+            <button class="btn-back-nav" onclick="navigateTo('screen-student-result')"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+        </div>
+
+        <div id="screen-teacher-login" class="card hidden">
+            <h2 class="section-title">Acceso Restringido: Docentes</h2>
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="teacher-course">Asignatura:</label>
+                    <select id="teacher-course">
+                        <option value="Matemática">Matemática</option>
+                        <option value="Comunicación">Comunicación</option>
+                        <option value="Ciencias Sociales (DPCC)">Ciencias Sociales (DPCC)</option>
+                        <option value="Ciencia y Tecnología">Ciencia y Tecnología</option>
+                        <option value="Arte y Cultura">Arte y Cultura</option>
+                    </select>
+                </div>
+                <div class="form-group"><label for="teacher-pass">Contraseña:</label><input type="password" id="teacher-pass" placeholder="••••"></div>
+                <button class="action-button" onclick="handleTeacherLogin()">Verificar Identity</button>
+            </div>
+            <button class="btn-back-nav" onclick="navigateTo('screen-lock')"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</button>
+        </div>
+
+        <div id="screen-teacher-panel" class="card hidden">
+            <h2 class="section-title" id="panel-admin-title">Panel de Control de Disciplina</h2>
+            <p class="section-instruction" id="teacher-welcome-msg"></p>
+            <div class="form-container" style="max-width: 100%; margin-bottom: 25px; background: rgba(255,255,255,0.02); padding: 20px; border-radius: 14px; border: 1px solid rgba(222, 255, 154, 0.1);">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <div style="flex: 1;"><select id="manage-section"><option value="A">Sección A</option><option value="B">Sección B</option><option value="C">Sección C</option><option value="D">Sección D</option><option value="E">Sección E</option><option value="F">Sección F</option><option value="G">Sección G</option></select></div>
+                    <div style="flex: 2;"><input type="text" id="manage-name" placeholder="Escribe el Nombre del Alumno"></div>
+                    <div><button class="action-button" style="margin-top:0; padding: 14px 24px;" onclick="searchOrCreateStudentInTeacher()">Cargar Alumno</button></div>
+                </div>
+                <div style="margin-top: 15px; text-align: center;"><button class="btn-leaderboard" style="margin-top: 0; border-color: var(--blue-coin); color: var(--blue-coin);" onclick="viewSectionTableAdmin()"><i class="fa-solid fa-table-list"></i> Ver Tabla de Sección</button></div>
+            </div>
+            <div id="admin-section-table-box" class="table-container hidden"><table class="qualification-table"><thead><tr><th>Alumno (Haz click para editar directo)</th><th>Sección</th><th>Promedio Conducta</th></tr></thead><tbody id="admin-section-table-body"></tbody></table></div>
+            <div id="teacher-management-area" class="hidden">
+                <div class="form-group hidden" id="admin-rename-group" style="margin-bottom: 20px;"><label style="color:var(--gold-color)">[PERMISO HESOYAM] Editar Nombre:</label><div style="display:flex; gap:10px;"><input type="text" id="admin-new-name-input"><button class="action-button" style="margin-top:0; width:auto; background:var(--gold-color);" onclick="executeAdminRename()">Guardar</button></div></div>
+                <h3 id="current-student-managed" style="text-align: left; margin-bottom: 10px; font-family:'Poppins';"></h3>
+                <div class="table-container">
+                    <table class="qualification-table">
+                        <thead><tr><th>Criterio</th><th>Nota Actual</th><th>Acción Disciplinaria</th></tr></thead>
+                        <tbody>
+                            <tr><td>Asistencia y Puntualidad</td><td><span class="score-badge" id="m-nota-0">20</span></td><td><button class="btn-minus" onclick="subtractPoint(0)">Restar 1 Pto</button> <button class="btn-minus" style="background: rgba(92, 184, 92, 0.15); color: #5cb85c; border: 1px solid rgba(92, 184, 92, 0.3);" onclick="addPoint(0)">Sumar 1 Pto</button> <input type="number" id="direct-score-0" class="admin-only-input hidden" min="0" max="20" style="width:65px; display:inline-block; margin-left:10px; padding:4px; background:#000; color:#fff;" onchange="executeDirectScore(0)"></td></tr>
+                            <tr><td>Uso de Uniforme Escolar</td><td><span class="score-badge" id="m-nota-1">20</span></td><td><button class="btn-minus" onclick="subtractPoint(1)">Restar 1 Pto</button> <button class="btn-minus" style="background: rgba(92, 184, 92, 0.15); color: #5cb85c; border: 1px solid rgba(92, 184, 92, 0.3);" onclick="addPoint(1)">Sumar 1 Pto</button> <input type="number" id="direct-score-1" class="admin-only-input hidden" min="0" max="20" style="width:65px; display:inline-block; margin-left:10px; padding:4px; background:#000; color:#fff;" onchange="executeDirectScore(1)"></td></tr>
+                            <tr><td>Conducta y Vocabulario</td><td><span class="score-badge" id="m-nota-2">20</span></td><td><button class="btn-minus" onclick="subtractPoint(2)">Restar 1 Pto</button> <button class="btn-minus" style="background: rgba(92, 184, 92, 0.15); color: #5cb85c; border: 1px solid rgba(92, 184, 92, 0.3);" onclick="addPoint(2)">Sumar 1 Pto</button> <input type="number" id="direct-score-2" class="admin-only-input hidden" min="0" max="20" style="width:65px; display:inline-block; margin-left:10px; padding:4px; background:#000; color:#fff;" onchange="executeDirectScore(2)"></td></tr>
+                            <tr><td>Responsabilidad Académica</td><td><span class="score-badge" id="m-nota-3">20</span></td><td><button class="btn-minus" onclick="subtractPoint(3)">Restar 1 Pto</button> <button class="btn-minus" style="background: rgba(92, 184, 92, 0.15); color: #5cb85c; border: 1px solid rgba(92, 184, 92, 0.3);" onclick="addPoint(3)">Sumar 1 Pto</button> <input type="number" id="direct-score-3" class="admin-only-input hidden" min="0" max="20" style="width:65px; display:inline-block; margin-left:10px; padding:4px; background:#000; color:#fff;" onchange="executeDirectScore(3)"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="admin-chat-moderation-area" class="hidden" style="margin-top: 25px; text-align: left; background: rgba(255,118,118,0.05); padding: 20px; border-radius: 14px; border: 1px dashed rgba(255,118,118,0.3);"><h3 style="font-family:'Poppins'; font-size:16px; color:var(--danger-color); margin-bottom:12px;"><i class="fa-solid fa-shield-halved"></i> Moderación de Chat Global</h3><div id="admin-chat-list" style="max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div></div>
+            <button class="btn-back-nav" onclick="logoutTeacher()"><i class="fa-solid fa-lock"></i> Cerrar Sesión</button>
+        </div>
+
+    </div>
+
+    <script>
+        let studentData = { name: "Juan Pérez Mendoza", section: "A", scores: [20, 20, 20, 20] };
+        let jcmCoins = 100;
+        let highScores = { snake: 0, flappy: 0, pong: 0, trivia: 0 };
+        let unlockedSkins = ['classic'];
+        let activeSkin = 'classic';
+        let keysPressed = {};
+        let gameAnimationId = null;
+
+        let sectionStudents = {
+            "A": [{ name: "Juan Pérez Mendoza", scores: [20, 20, 20, 20] }, { name: "Mateo Silva Díaz", scores: [18, 19, 17, 20] }, { name: "Sofía Castro Ruiz", scores: [15, 18, 19, 16] }],
+            "B": [{ name: "Luis Alberto Flores", scores: [14, 16, 15, 13] }, { name: "María Fe Córdova", scores: [20, 19, 20, 20] }, { name: "Diego Tello Ramos", scores: [17, 15, 18, 16] }],
+            "C": [{ name: "Alessandro Rossi P.", scores: [19, 18, 20, 19] }, { name: "Camila Torres Vega", scores: [16, 17, 15, 18] }, { name: "Valentina Luna Solís", scores: [20, 20, 19, 18] }]
+        };
+
+        function playSound(type) {
+            try {
+                let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                if (type === 'eat' || type === 'bounce') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(type === 'eat' ? 523 : 290, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+                } else if (type === 'jump') {
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(380, audioCtx.currentTime + 0.09);
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.09);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.09);
+                }
+            } catch (e) { console.log("Audio API Bloqueada."); }
+        }
+
+        let cheatBuffer = "";
+        window.addEventListener('keydown', (e) => {
+            if(e.key.length === 1) {
+                cheatBuffer += e.key.toLowerCase();
+                if(cheatBuffer.length > 15) cheatBuffer = cheatBuffer.substring(1);
+                if(cheatBuffer.includes("hesoyam")) { cheatBuffer = ""; activateHesoYAMAdminMode(); }
+            }
+        });
+
+        function activateHesoYAMAdminMode() {
+            document.body.style.animation = "flashGold 0.6s ease-out";
+            document.getElementById('panel-admin-title').innerText = "⚡ MODO DIOS: SUPREMO ADMIN JCM ⚡";
+            document.getElementById('admin-rename-group').classList.remove('hidden');
+            document.querySelectorAll('.admin-only-input').forEach(el => el.classList.remove('hidden'));
+            navigateTo('screen-teacher-panel');
+        }
+
+        function syncStudentWithDatabase() {
+            let sect = studentData.section;
+            if(sectionStudents[sect]) {
+                let match = sectionStudents[sect].find(s => s.name.toLowerCase() === studentData.name.toLowerCase());
+                if(match) match.scores = [...studentData.scores];
+            }
+        }
+        function executeAdminRename() {
+            let n = document.getElementById('admin-new-name-input').value.trim();
+            if(n) { studentData.name = n; document.getElementById('current-student-managed').innerText = "Gestionando: " + n; }
+        }
+        function executeDirectScore(i) {
+            let v = parseInt(document.getElementById('direct-score-'+i).value);
+            if(!isNaN(v) && v>=0 && v<=20) { studentData.scores[i] = v; document.getElementById('m-nota-'+i).innerText = v; syncStudentWithDatabase(); }
+        }
+        function navigateTo(id) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            stopAllGames();
+            if(id === 'screen-student-result') { loadGlobalChatHistory(); }
+        }
+        function updateCoinsDisplay() {
+            document.querySelectorAll('.global-coins-display').forEach(el => el.innerText = jcmCoins);
+            document.getElementById('rec-snake').innerText = highScores.snake;
+            document.getElementById('rec-flappy').innerText = highScores.flappy;
+            document.getElementById('rec-pong').innerText = highScores.pong;
+            document.getElementById('rec-trivia').innerText = highScores.trivia;
+        }
+        function buySkin(id, cost) {
+            if(unlockedSkins.includes(id)) { activeSkin = id; } 
+            else if(jcmCoins >= cost) { jcmCoins -= cost; unlockedSkins.push(id); activeSkin = id; }
+            updateCoinsDisplay();
+        }
+        function selectSection(s) { studentData.section = s; navigateTo('screen-student-input'); }
+        function processStudentReport() {
+            let nameInput = document.getElementById('student-fullname').value.trim();
+            if(nameInput) studentData.name = nameInput;
+            document.getElementById('student-summary-text').innerText = `Estudiante: ${studentData.name} | 5° Sec. "${studentData.section}"`;
+            let h = "";
+            ["Asistencia y Puntualidad", "Uso de Uniforme Escolar", "Conducta y Vocabulario", "Responsabilidad Académica"].forEach((c, i) => {
+                h += `<tr><td>${c}</td><td>Institución JCM</td><td><span class="score-badge">${studentData.scores[i]}</span></td></tr>`;
+            });
+            document.getElementById('student-marks-body').innerHTML = h;
+            navigateTo('screen-student-result');
+        }
+        function resetStudentFlow() { navigateTo('screen-lock'); }
+        function openArcadeMenu() { updateCoinsDisplay(); navigateTo('screen-arcade-menu'); }
+        function showSectionLeaderboard() {
+            let sum = studentData.scores.reduce((a,b)=>a+b,0);
+            document.getElementById('leaderboard-body').innerHTML = `<tr><td style="text-align: center;">1°</td><td>${studentData.name}</td><td style="text-align: center;"><span class="score-badge total">${sum}</span></td></tr>`;
+            navigateTo('screen-leaderboard');
+        }
+        function handleTeacherLogin() { if (document.getElementById('teacher-pass').value.trim().toLowerCase() === "a24") { navigateTo('screen-teacher-panel'); } else { alert("Incorrecto"); } }
+        function logoutTeacher() { navigateTo('screen-lock'); }
+        function searchOrCreateStudentInTeacher() {
+            let n = document.getElementById('manage-name').value.trim(); if(!n) return;
+            studentData.name = n; document.getElementById('current-student-managed').innerText = "Gestionando: " + n;
+            document.getElementById('teacher-management-area').classList.remove('hidden');
+        }
+        function viewSectionTableAdmin() {
+            let sect = document.getElementById('manage-section').value;
+            document.getElementById('admin-section-table-body').innerHTML = (sectionStudents[sect] || []).map(st => `<tr><td>${st.name}</td><td>5° ${sect}</td><td><span class="score-badge total">18.5</span></td></tr>`).join('');
+            document.getElementById('admin-section-table-box').classList.remove('hidden');
+        }
+        function subtractPoint(i) { if(studentData.scores[i] > 0) { studentData.scores[i]--; document.getElementById('m-nota-'+i).innerText = studentData.scores[i]; } }
+        function addPoint(i) { if(studentData.scores[i] < 20) { studentData.scores[i]++; document.getElementById('m-nota-'+i).innerText = studentData.scores[i]; } }
+
+        function stopAllGames() { if(gameAnimationId) { cancelAnimationFrame(gameAnimationId); gameAnimationId = null; } clearInterval(triviaInterval); }
+        function closeArcadeGame() { stopAllGames(); openArcadeMenu(); }
+        function openGame(g) { 
+            stopAllGames(); navigateTo('game-container-' + g); 
+            if(g==='snake') startSnakeGame(); if(g==='flappy') startFlappyGame(); 
+            if(g==='pong') startPongGame(); if(g==='trivia') startTriviaGame();
+            if(g==='chess') resetChessUI(); if(g==='checkers') resetCheckersUI();
+        }
+        function gameOverArcade(key, score, mult=5) { stopAllGames(); let earned = score * mult; jcmCoins += earned; updateCoinsDisplay(); document.getElementById(`go-overlay-${key}`).classList.remove('hidden'); document.getElementById(`go-score-${key}`).innerText = score; document.getElementById(`go-coins-${key}`).innerText = "+"+earned; }
+
+        function loadGlobalChatHistory() { document.getElementById('global-chat-box').innerHTML = '<div class="chat-msg"><strong>Sistema:</strong><span class="badge-sec">Admin</span><p>¡Red de 5to lista!</p></div>'; }
+        function sendGlobalChatMessage() { let text = document.getElementById('global-chat-input').value; if(text) { document.getElementById('global-chat-box').innerHTML += `<div class="chat-msg"><strong>Tú:</strong><p>${text}</p></div>`; document.getElementById('global-chat-input').value = ""; } }
+
+        window.addEventListener('keydown', (e) => { keysPressed[e.key.toLowerCase()] = true; if([" ", "arrowup", "arrowdown"].includes(e.key) && e.target.tagName !== 'INPUT') e.preventDefault(); });
+        window.addEventListener('keyup', (e) => { keysPressed[e.key.toLowerCase()] = false; });
+
+        // MOTOR 1: SNAKE
+        let sBody, sDx, sDy, sFood, sScore, sLastT;
+        function startSnakeGame() { sBody = [{x:200, y:240}, {x:200, y:260}, {x:200, y:280}]; sDx = 0; sDy = -20; sScore = 0; sLastT = 0; spawnSFood(); gameAnimationId = requestAnimationFrame(snakeLoop); }
+        function spawnSFood() { sFood = { x: Math.floor(Math.random()*20)*20, y: Math.floor(Math.random()*20)*20 }; }
+        function snakeLoop(t) {
+            gameAnimationId = requestAnimationFrame(snakeLoop);
+            if((keysPressed['arrowup']||keysPressed['w']) && sDy===0) { sDx=0; sDy=-20; } if((keysPressed['arrowdown']||keysPressed['s']) && sDy===0) { sDx=0; sDy=20; }
+            if((keysPressed['arrowleft']||keysPressed['a']) && sDx===0) { sDx=-20; sDy=0; } if((keysPressed['arrowright']||keysPressed['d']) && sDx===0) { sDx=20; sDy=0; }
+            if(t - sLastT < 110) return; sLastT = t;
+            let head = { x: sBody[0].x + sDx, y: sBody[0].y + sDy };
+            if(head.x < 0) head.x = 380; if(head.x >= 400) head.x = 0; if(head.y < 0) head.y = 380; if(head.y >= 400) head.y = 0;
+            for(let i=0; i<sBody.length; i++) { if(head.x===sBody[i].x && head.y===sBody[i].y) { gameOverArcade('snake', sScore, 10); return; } }
+            sBody.unshift(head);
+            if(head.x===sFood.x && head.y===sFood.y) { sScore++; document.getElementById('snake-score').innerText = sScore; spawnSFood(); playSound('eat'); } else { sBody.pop(); }
+            const ctx = document.getElementById('snakeCanvas').getContext('2d');
+            ctx.fillStyle = '#aad751'; ctx.fillRect(0,0,400,400);
+            for(let r=0; r<20; r++) { for(let c=0; c<20; c++) { if((r+c)%2===1) { ctx.fillStyle='#a2d149'; ctx.fillRect(c*20,r*20,20,20); } } }
+            ctx.fillStyle='#e93b2e'; ctx.beginPath(); ctx.arc(sFood.x+10, sFood.y+11, 8.5, 0, Math.PI*2); ctx.fill();
+            sBody.forEach((p, idx) => {
+                ctx.fillStyle = activeSkin === 'rgb' ? `hsl(${(t/5 + idx*15)%360}, 100%, 50%)` : '#4d7bf3';
+                if(idx === 0) {
+                    ctx.beginPath(); ctx.roundRect(p.x, p.y, 20, 20, 6); ctx.fill();
+                    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x+6, p.y+7, 3.5, 0, Math.PI*2); ctx.arc(p.x+14, p.y+7, 3.5, 0, Math.PI*2); ctx.fill();
+                    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(p.x+6, p.y+7, 1.5, 0, Math.PI*2); ctx.arc(p.x+14, p.y+7, 1.5, 0, Math.PI*2); ctx.fill();
+                } else { ctx.fillRect(p.x, p.y, 20, 20); }
+            });
+        }
+
+        // MOTOR 2: FLAPPY BIRD
+        let fBird, fPipes, fScore, fFrames;
+        function startFlappyGame() { fBird = { x: 60, y: 200, velocity: 0, gravity: 0.25, jump: -5.4, radius: 14, angle: 0 }; fPipes = []; fScore = 0; fFrames = 0; document.getElementById('flappyCanvas').onclick = () => { fBird.velocity = fBird.jump; playSound('jump'); }; gameAnimationId = requestAnimationFrame(flappyLoop); }
+        function flappyLoop() {
+            gameAnimationId = requestAnimationFrame(flappyLoop); fFrames++;
+            const canvas = document.getElementById('flappyCanvas'); const ctx = canvas.getContext('2d');
+            fBird.velocity += fBird.gravity; fBird.y += fBird.velocity;
+            if(fBird.y + fBird.radius >= canvas.height - 60 || fBird.y - fBird.radius < 0) { gameOverArcade('flappy', fScore, 5); return; }
+            if(fFrames % 90 === 0) fPipes.push({ x: canvas.width, top: 120, bottom: 150, passed: false });
+            ctx.fillStyle = '#70c5ce'; ctx.fillRect(0,0,canvas.width,canvas.height);
+            for(let i=fPipes.length-1; i>=0; i--) {
+                fPipes[i].x -= 2; ctx.fillStyle = '#73bf2e'; ctx.fillRect(fPipes[i].x, 0, 50, fPipes[i].top); ctx.fillRect(fPipes[i].x, canvas.height-fPipes[i].bottom, 50, fPipes[i].bottom);
+                if(!fPipes[i].passed && fPipes[i].x < fBird.x) { fPipes[i].passed = true; fScore++; }
+            }
+            ctx.fillStyle = activeSkin==='rgb'?'#ff9f43':'#3867d6'; ctx.beginPath(); ctx.arc(fBird.x, fBird.y, fBird.radius, 0, Math.PI*2); ctx.fill();
+        }
+
+        // MOTOR 3: PING PONG
+        let pongBall, pongPlayer, pongIA, pongScore;
+        function startPongGame() { pongBall = { x:300, y:200, vx:4, vy:3, r:8 }; pongPlayer = { x:20, y:150, w:12, h:80 }; pongIA = { x:568, y:150, w:12, h:80 }; pongScore = 0; document.getElementById('pongCanvas').onmousemove = (e) => { pongPlayer.y = e.offsetY - 40; }; gameAnimationId = requestAnimationFrame(pongLoop); }
+        function pongLoop() {
+            gameAnimationId = requestAnimationFrame(pongLoop); const cv = document.getElementById('pongCanvas'); const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
+            pongBall.x += pongBall.vx; pongBall.y += pongBall.vy; if(pongBall.y < 0 || pongBall.y > cv.height) pongBall.vy = -pongBall.vy;
+            if(pongBall.x < 0) { gameOverArcade('pong', pongScore, 4); return; } if(pongBall.x > cv.width) pongBall.vx = -pongBall.vx;
+            if(pongBall.vx < 0 && pongBall.x <= pongPlayer.x+pongPlayer.w && pongBall.y >= pongPlayer.y && pongBall.y <= pongPlayer.y+pongPlayer.h) { pongBall.vx = -pongBall.vx; pongScore++; playSound('bounce'); }
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(pongBall.x, pongBall.y, pongBall.r, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = 'var(--neon-green)'; ctx.fillRect(pongPlayer.x, pongPlayer.y, pongPlayer.w, pongPlayer.h);
+        }
+
+        // MOTOR 4: TRIVIA TELEVISIVA
+        const triviaData = [
+            { q: "¿En qué año se proclamó la Independencia del Perú?", o: ["1810", "1821", "1824", "1835"], c: 1 },
+            { q: "¿Quién es conocido como el 'Caballero de los Mares'?", o: ["Alfonso Ugarte", "Francisco Bolognesi", "Miguel Grau", "Ramón Castilla"], c: 2 },
+            { q: "¿Cuál es el río más largo y caudaloso del mundo?", o: ["Nilo", "Misisipi", "Amazonas", "Yangtsé"], c: 2 }
+        ];
+        let triviaStreak, triviaInterval;
+        function startTriviaGame() { triviaStreak = 0; loadTriviaQuestion(); }
+        function loadTriviaQuestion() {
+            let q = triviaData[Math.floor(Math.random()*triviaData.length)]; document.getElementById('trivia-question-text').innerText = q.q;
+            let letters = ["A", "B", "C", "D"];
+            document.getElementById('trivia-options-box').innerHTML = q.o.map((opt, i) => `<button class="trivia-opt" onclick="ansTrivia(${i}, ${q.c})"><strong style="color:var(--gold-color); margin-right:10px;">${letters[i]})</strong> ${opt}</button>`).join('');
+        }
+        function ansTrivia(s, c) { if(s===c) { triviaStreak++; loadTriviaQuestion(); } else { gameOverArcade('trivia', triviaStreak, 15); } }
+
+        // ==========================================
+        // JUEGO 5: AJEDREZ JCM (REGLAS TRADICIONALES SOLICITADAS)
+        // ==========================================
+        let chessMode = 'ia';
+        let chessSelectedSquare = null;
+        let chessTurn = 'W'; 
+        let chessBoardState = [];
+
+        function resetChessUI() {
+            document.getElementById('chess-menu').classList.remove('hidden');
+            document.getElementById('chess-lobby').classList.add('hidden');
+            document.getElementById('chess-board-area').classList.add('hidden');
+        }
+
+        function setupChessMode(mode) {
+            chessMode = mode;
+            document.getElementById('chess-menu').classList.add('hidden');
+            if(mode === 'server') {
+                document.getElementById('chess-lobby').classList.remove('hidden');
+                document.getElementById('chess-room-list').innerHTML = `
+                    <div class="lobby-item"><span>Sala de Mateo Silva (5° A)</span><button class="btn-minus" style="background:var(--blue-coin); color:#000;" onclick="startChessGame('multi')">Unirse</button></div>
+                    <div class="lobby-item"><span>Sala de Sofía Castro (5° A)</span><button class="btn-minus" style="background:var(--blue-coin); color:#000;" onclick="startChessGame('multi')">Unirse</button></div>
+                    <div class="lobby-item"><span>Sala de Luis Alberto (5° B)</span><button class="btn-minus" style="background:var(--blue-coin); color:#000;" onclick="startChessGame('multi')">Unirse</button></div>
+                `;
+            } else { startChessGame('ia'); }
+        }
+
+        function startChessGame(mode) {
+            document.getElementById('chess-lobby').classList.add('hidden');
+            document.getElementById('chess-board-area').classList.remove('hidden');
+            chessTurn = 'W';
+            document.getElementById('chess-status').innerText = mode==='ia' ? "Turno: Blancas (Tú)" : "Modo Multijugador - Turno: Blancas";
+            initChessBoardState();
+            renderChessBoard();
+        }
+
+        function initChessBoardState() {
+            chessBoardState = Array(8).fill(null).map(() => Array(8).fill(''));
+            const backRow = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'];
+            for(let col=0; col<8; col++) {
+                chessBoardState[0][col] = 'B' + backRow[col];
+                chessBoardState[1][col] = 'BP'; 
+                chessBoardState[6][col] = 'WP'; 
+                chessBoardState[7][col] = 'W' + backRow[col];
+            }
+        }
+
+        function renderChessBoard() {
+            let container = document.getElementById('chessBoard');
+            container.innerHTML = '';
+            const unicodePieces = {
+                'WR': '♜', 'WN': '♞', 'WB': '♝', 'WQ': '♛', 'WK': '♚', 'WP': '♟',
+                'BR': '♜', 'BN': '♞', 'BB': '♝', 'BQ': '♛', 'BK': '♚', 'BP': '♟'
+            };
+
+            for(let r=0; r<8; r++) {
+                for(let c=0; c<8; c++) {
+                    let sq = document.createElement('div');
+                    sq.className = 'board-square';
+                    sq.style.backgroundColor = (r + c) % 2 === 0 ? '#eeeed2' : '#769656';
+                    
+                    let piece = chessBoardState[r][c];
+                    if(piece) {
+                        sq.innerText = unicodePieces[piece];
+                        sq.style.color = piece.startsWith('W') ? '#ffffff' : '#000000';
+                        sq.style.textShadow = piece.startsWith('W') ? '0 2px 4px #000' : '0 2px 4px #fff';
+                    }
+                    if(chessSelectedSquare && chessSelectedSquare.r === r && chessSelectedSquare.c === c) sq.classList.add('selected');
+
+                    sq.onclick = () => handleChessSquareClick(r, c);
+                    container.appendChild(sq);
+                }
+            }
+        }
+
+        function handleChessSquareClick(r, c) {
+            let clickedPiece = chessBoardState[r][c];
+            if (chessSelectedSquare) {
+                if (chessSelectedSquare.r === r && chessSelectedSquare.c === c) { chessSelectedSquare = null; renderChessBoard(); return; }
+
+                let p = chessBoardState[chessSelectedSquare.r][chessSelectedSquare.c];
+                let type = p.substring(1); 
+                let isValid = false;
+
+                let diffR = r - chessSelectedSquare.r;
+                let diffC = c - chessSelectedSquare.c;
+                let absR = Math.abs(diffR);
+                let absC = Math.abs(diffC);
+
+                if (p === 'WP') { 
+                    if (diffC === 0 && !clickedPiece && (diffR === -1 || (chessSelectedSquare.r === 6 && diffR === -2))) isValid = true;
+                    if (absC === 1 && diffR === -1 && clickedPiece && clickedPiece.startsWith('B')) isValid = true;
+                } else if (p === 'BP') { 
+                    if (diffC === 0 && !clickedPiece && (diffR === 1 || (chessSelectedSquare.r === 1 && diffR === 2))) isValid = true;
+                    if (absC === 1 && diffR === 1 && clickedPiece && clickedPiece.startsWith('W')) isValid = true;
+                } else if (type === 'N') { 
+                    // CABALLO: Forma de L (2 y 1, o 1 y 2)
+                    if ((absR === 2 && absC === 1) || (absR === 1 && absC === 2)) isValid = true;
+                } else if (type === 'B') { 
+                    // ALFIL / CURANDERO: Forma de X (Movimiento Diagonal absR === absC)
+                    if (absR === absC) isValid = true;
+                } else if (type === 'R') { 
+                    // TORRE: Forma de + (Línea Recta)
+                    if (diffR === 0 || diffC === 0) isValid = true;
+                } else if (type === 'K') { 
+                    // REY: Área de 3x3 alrededor suyo (Máximo 1 casilla de distancia)
+                    if (absR <= 1 && absC <= 1) isValid = true;
+                } else if (type === 'Q') { 
+                    // REINA: En todas partes (Línea recta o diagonal sin límites)
+                    if (diffR === 0 || diffC === 0 || absR === absC) isValid = true;
+                }
+
+                // Si cae sobre una pieza propia, no se permite el movimiento
+                if (clickedPiece && clickedPiece.startsWith(chessTurn)) isValid = false;
+
+                if (isValid) {
+                    chessBoardState[r][c] = p; chessBoardState[chessSelectedSquare.r][chessSelectedSquare.c] = '';
+                    chessSelectedSquare = null; playSound('bounce');
+
+                    if (chessMode === 'ia') {
+                        chessTurn = 'B'; document.getElementById('chess-status').innerText = "Pensando Computadora...";
+                        setTimeout(executeChessIAMove, 600);
+                    } else {
+                        chessTurn = chessTurn === 'W' ? 'B' : 'W';
+                        document.getElementById('chess-status').innerText = "Turno: " + (chessTurn==='W'?'Blancas':'Negras');
+                    }
+                } else { chessSelectedSquare = null; }
+                renderChessBoard();
+            } else { if (clickedPiece && clickedPiece.startsWith(chessTurn)) { chessSelectedSquare = { r, c }; renderChessBoard(); } }
+        }
+
+        function executeChessIAMove() {
+            let moved = false;
+            for (let r=1; r<7 && !moved; r++) {
+                for (let c=0; c<8 && !moved; c++) {
+                    if (chessBoardState[r][c] === 'BP' && !chessBoardState[r+1][c]) {
+                        chessBoardState[r+1][c] = 'BP'; chessBoardState[r][c] = ''; moved = true;
+                    }
+                }
+            }
+            chessTurn = 'W'; document.getElementById('chess-status').innerText = "Turno: Blancas (Tú)";
+            playSound('bounce'); renderChessBoard();
+        }
+
+        // ==========================================
+        // SEXTO JUEGO: DAMAS ESPECIALES
+        // ==========================================
+        let checkersMode = 'ia';
+        let checkersSelected = null;
+        let checkersTurn = 'R'; 
+        let checkersBoardState = [];
+
+        function resetCheckersUI() {
+            document.getElementById('checkers-menu').classList.remove('hidden');
+            document.getElementById('checkers-lobby').classList.add('hidden');
+            document.getElementById('checkers-board-area').classList.add('hidden');
+        }
+
+        function setupCheckersMode(mode) {
+            checkersMode = mode;
+            document.getElementById('checkers-menu').classList.add('hidden');
+            if(mode === 'server') {
+                document.getElementById('checkers-lobby').classList.remove('hidden');
+                document.getElementById('checkers-room-list').innerHTML = `
+                    <div class="lobby-item"><span>Sala de Diego Tello (5° B)</span><button class="btn-minus" style="background:var(--danger-color); color:#fff;" onclick="startCheckersGame('multi')">Entrar</button></div>
+                    <div class="lobby-item"><span>Sala de Jhan Carlos (5° D)</span><button class="btn-minus" style="background:var(--danger-color); color:#fff;" onclick="startCheckersGame('multi')">Entrar</button></div>
+                `;
+            } else { startCheckersGame('ia'); }
+        }
+
+        function startCheckersGame(mode) {
+            document.getElementById('checkers-lobby').classList.add('hidden');
+            document.getElementById('checkers-board-area').classList.remove('hidden');
+            checkersTurn = 'R'; document.getElementById('checkers-status').innerText = "Turno: Rojas (Tú)";
+            initCheckersBoardState();
+            renderCheckersBoard();
+        }
+
+        function initCheckersBoardState() {
+            checkersBoardState = Array(8).fill(null).map(() => Array(8).fill(''));
+            for(let r=0; r<3; r++) { for(let c=0; c<8; c++) { if((r+c)%2===1) checkersBoardState[r][c] = 'B'; } }
+            for(let r=5; r<8; r++) { for(let c=0; c<8; c++) { if((r+c)%2===1) checkersBoardState[r][c] = 'R'; } }
+        }
+
+        function renderCheckersBoard() {
+            let container = document.getElementById('checkersBoard'); container.innerHTML = '';
+            for(let r=0; r<8; r++) {
+                for(let c=0; c<8; c++) {
+                    let sq = document.createElement('div'); sq.className = 'board-square';
+                    sq.style.backgroundColor = (r + c) % 2 === 0 ? '#f0d9b5' : '#b58863';
+                    
+                    let piece = checkersBoardState[r][c];
+                    if(piece) {
+                        let dot = document.createElement('i'); dot.className = "fa-solid fa-circle";
+                        dot.style.color = piece === 'R' ? 'var(--danger-color)' : '#111';
+                        dot.style.fontSize = "26px"; sq.appendChild(dot);
+                    }
+                    if(checkersSelected && checkersSelected.r === r && checkersSelected.c === c) sq.classList.add('selected');
+                    sq.onclick = () => handleCheckersSquareClick(r, c);
+                    container.appendChild(sq);
+                }
+            }
+        }
+
+        function handleCheckersSquareClick(r, c) {
+            let piece = checkersBoardState[r][c];
+            if(checkersSelected) {
+                if(checkersSelected.r === r && checkersSelected.c === c) { checkersSelected = null; renderCheckersBoard(); return; }
+                let dr = r - checkersSelected.r; let dc = Math.abs(c - checkersSelected.c);
+                let isValid = false;
+
+                if(!piece && (r+c)%2===1) {
+                    if(checkersTurn === 'R' && dr === -1 && dc === 1) isValid = true;
+                    if(checkersTurn === 'B' && dr === 1 && dc === 1) isValid = true;
+                    if(Math.abs(dr) === 2 && dc === 2) {
+                        let midR = (r + checkersSelected.r) / 2; let midC = (c + checkersSelected.c) / 2;
+                        let midPiece = checkersBoardState[midR][midC];
+                        if(midPiece && midPiece !== checkersTurn) { checkersBoardState[midR][midC] = ''; isValid = true; }
+                    }
+                }
+
+                if(isValid) {
+                    checkersBoardState[r][c] = checkersBoardState[checkersSelected.r][checkersSelected.c];
+                    checkersBoardState[checkersSelected.r][checkersSelected.c] = ''; checkersSelected = null; playSound('bounce');
+                    
+                    if(checkersMode === 'ia') {
+                        checkersTurn = 'B'; document.getElementById('checkers-status').innerText = "Turno: Computadora...";
+                        setTimeout(executeCheckersIA, 600);
+                    } else {
+                        checkersTurn = checkersTurn === 'R' ? 'B' : 'R';
+                        document.getElementById('checkers-status').innerText = "Turno: " + (checkersTurn==='R'?'Rojas':'Oscuras');
+                    }
+                } else { checkersSelected = null; }
+                renderCheckersBoard();
+            } else { if(piece === checkersTurn) { checkersSelected = {r, c}; renderCheckersBoard(); } }
+        }
+
+        function executeCheckersIA() {
+            let moved = false;
+            for(let r=0; r<7 && !moved; r++) {
+                for(let c=0; c<8 && !moved; c++) {
+                    if(checkersBoardState[r][c] === 'B') {
+                        if(c>0 && !checkersBoardState[r+1][c-1] && ((r+1)+(c-1))%2===1) {
+                            checkersBoardState[r+1][c-1] = 'B'; checkersBoardState[r][c] = ''; moved = true;
+                        } else if(c<7 && !checkersBoardState[r+1][c+1] && ((r+1)+(c+1))%2===1) {
+                            checkersBoardState[r+1][c+1] = 'B'; checkersBoardState[r][c] = ''; moved = true;
+                        }
+                    }
+                }
+            }
+            checkersTurn = 'R'; document.getElementById('checkers-status').innerText = "Turno: Rojas (Tú)";
+            playSound('bounce'); renderCheckersBoard();
+        }
+    </script>
+</body>
+</html>
